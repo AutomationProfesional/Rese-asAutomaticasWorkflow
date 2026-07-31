@@ -11,8 +11,8 @@ Este proyecto es un flujo de trabajo desarrollado en n8n diseñado para ayudar a
 ## 📸 Capturas del Proyecto
 
 * ![Workflow de n8n](ReseñasAutomaticas/test_pics/Workflow.png)
-* ![Base de Datos en Google Sheets](test_pics/TablaDeClientes.png)
-* ![Correo Recibido](test_pics/MailRecibido.png)
+* ![Base de Datos en Google Sheets](ReseñasAutomaticas/test_pics/TablaDeClientes.png)
+* ![Correo Recibido](ReseñasAutomaticas/test_pics/MailRecibido.png)
 
 ## 📂 Estructura del Flujo Lógico
 El flujo de trabajo sigue la siguiente secuencia:
