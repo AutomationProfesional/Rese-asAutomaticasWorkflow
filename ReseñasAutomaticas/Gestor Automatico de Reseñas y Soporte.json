@@ -1,0 +1,259 @@
+{
+  "name": "Gestor Automatico de Reseñas y Soporte",
+  "nodes": [
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1Q-1wWq2jKb-kIUItjyuSufPjYE8xcDL9SnR-P5gWAl0",
+          "mode": "list",
+          "cachedResultName": "CRM Reseñas Automaticas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Q-1wWq2jKb-kIUItjyuSufPjYE8xcDL9SnR-P5gWAl0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Q-1wWq2jKb-kIUItjyuSufPjYE8xcDL9SnR-P5gWAl0/edit#gid=0"
+        },
+        "event": "rowUpdate",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ],
+      "id": "2ee5153d-637a-42b4-b62c-76aa2ef22c8a",
+      "name": "Google Sheets Trigger",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "ttktV7OwbPv6qJmh",
+          "name": "Google Sheets Trigger account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "413b30dd-0166-4d0b-9e15-ffca7c8c0d88",
+              "leftValue": "={{ $json.Estado }}",
+              "rightValue": "Finalizado",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        208,
+        0
+      ],
+      "id": "d9106ef7-d443-4661-86f6-6d25c696c7e7",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "sendTo": "juanse.user@gmail.com",
+        "subject": "=Contanos como nos fue?",
+        "message": "=<div style=\"font-family: Arial, sans-serif; background-color: #f4f7f6; padding: 40px 20px; color: #333;\">\n  <div style=\"max-width: 600px; margin: 0 auto; background-color: #ffffff; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 6px rgba(0,0,0,0.05);\">\n    \n    <!-- Cabecera -->\n    <div style=\"background-color: #4CAF50; padding: 20px; text-align: center; color: white;\">\n      <h1 style=\"margin: 0; font-size: 24px;\">¡Misión Cumplida! 🎉</h1>\n    </div>\n    \n    <!-- Cuerpo del Mensaje -->\n    <div style=\"padding: 30px;\">\n      <p style=\"font-size: 16px; margin-bottom: 20px;\">Hola <strong>{{ $json.Nombre }}</strong>,</p>\n      \n      <p style=\"font-size: 16px; line-height: 1.6; margin-bottom: 20px;\">\n        Ha sido un verdadero placer trabajar contigo. Esperamos que el resultado final haya superado tus expectativas y que estés disfrutando de nuestro servicio.\n      </p>\n      \n      <p style=\"font-size: 16px; line-height: 1.6; margin-bottom: 30px;\">\n        Para nosotros, la opinión de clientes increíbles como tú es el motor que nos hace crecer. Si estás contento con el trabajo, nos ayudaría muchísimo que nos dejaras una breve reseña. ¡Te tomará menos de un minuto y significa un mundo para nosotros!\n      </p>\n      \n      <!-- Botón de Acción -->\n      <div style=\"text-align: center; margin-bottom: 30px;\">\n        <a href=\"AQUI_PONES_TU_LINK_DE_GOOGLE_MAPS\" style=\"background-color: #4CAF50; color: white; text-decoration: none; padding: 15px 25px; font-size: 16px; font-weight: bold; border-radius: 5px; display: inline-block;\">⭐ Dejar mi reseña de 5 estrellas</a>\n      </div>\n      \n      <p style=\"font-size: 14px; color: #777; margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px;\">\n        Si tienes alguna duda o necesitas soporte adicional en el futuro, ya sabes dónde encontrarnos. ¡Responder a este correo es suficiente!\n      </p>\n      \n      <p style=\"font-size: 16px; font-weight: bold; margin-top: 20px;\">\n        ¡Gracias de antemano y un gran saludo!\n      </p>\n    </div>\n    \n    <!-- Pie de página -->\n    <div style=\"background-color: #f9f9f9; padding: 15px; text-align: center; font-size: 12px; color: #aaa;\">\n      <p style=\"margin: 0;\">© 2024 Tu Empresa. Todos los derechos reservados.</p>\n    </div>\n    \n  </div>\n</div>",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        416,
+        -96
+      ],
+      "id": "f9cbc064-247f-41a2-be2f-2c1a55bdde2e",
+      "name": "Send a message",
+      "webhookId": "e05bad47-86e2-4cbc-b775-421e1728d573",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "zvwol2gSUjnFz6c8",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "1Q-1wWq2jKb-kIUItjyuSufPjYE8xcDL9SnR-P5gWAl0",
+          "mode": "list",
+          "cachedResultName": "CRM Reseñas Automaticas",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Q-1wWq2jKb-kIUItjyuSufPjYE8xcDL9SnR-P5gWAl0/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1Q-1wWq2jKb-kIUItjyuSufPjYE8xcDL9SnR-P5gWAl0/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Estado": "Correo enviado",
+            "row_number": "={{ $('Google Sheets Trigger').item.json.row_number }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Email",
+              "displayName": "Email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Servicio",
+              "displayName": "Servicio",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Telefono",
+              "displayName": "Telefono",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Estado",
+              "displayName": "Estado",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        624,
+        -96
+      ],
+      "id": "4b51b90e-fdf9-4cf1-907b-66a2db5ccbac",
+      "name": "Update row in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "MKZo5VOdCva5Cnfx",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Google Sheets Trigger": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send a message": {
+      "main": [
+        [
+          {
+            "node": "Update row in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "29776805-76e8-4465-844f-ebe5e1148a6a",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9e0a6b3f1fd5a7b884cbc2bc3ad80fdf0a2346452e924fee6ed30d1c66e13162"
+  },
+  "id": "ZKzyvgyHRUYfmUkE",
+  "tags": []
+}
